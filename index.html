@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f6b5c"><title>Börek Pro</title>
+<style>
+:root{--bg:#f1f4f3;--cd:#fff;--tx:#14211e;--mu:#62736f;--ac:#0f6b5c;--bd:#d8e0de;--ng:#b3372b;--ps:#1d7a45}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--cd:#18231f;--tx:#e8f0ee;--mu:#93a6a1;--ac:#2f9c87;--bd:#2a3a35;--ng:#ef7a6c;--ps:#5fd28a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1715;--cd:#18231f;--tx:#e8f0ee;--mu:#93a6a1;--ac:#2f9c87;--bd:#2a3a35;--ng:#ef7a6c;--ps:#5fd28a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:9;background:var(--ac);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font-size:18px}
+.top select{width:auto;padding:5px;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
+nav button{flex:1;min-width:64px;padding:9px 6px;border:0;border-radius:8px 8px 0 0;background:transparent;color:#fff;font:inherit;font-size:14px;opacity:.75}
+nav button.on{background:var(--bg);color:var(--tx);opacity:1}
+main{max-width:760px;margin:0 auto;padding:12px 12px calc(40px + env(safe-area-inset-bottom,0px))}
+h2{font-size:16px;margin:16px 0 6px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}textarea{min-height:90px}
+.g3,.g4{display:grid;gap:8px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.g4{grid-template-columns:1fr 1fr}}
+.rw{border-top:1px solid var(--bd);padding:8px 0}.rh{display:flex;gap:8px;align-items:center}
+.btn{padding:9px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;margin-top:8px}.btn.s{background:var(--bd);color:var(--tx)}
+.x{background:none;border:0;color:var(--ng);font-size:20px;padding:0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 3px;border-bottom:1px solid var(--bd);text-align:start}
+.n{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+.big{font-size:32px;font-weight:700;color:var(--ac);direction:ltr;text-align:start}
+.mu{color:var(--mu);font-size:13px}.ps{color:var(--ps)}.ng{color:var(--ng)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}.kp div{background:var(--bg);border-radius:10px;padding:8px}
+.kp b{display:block;font-size:17px;direction:ltr;text-align:start}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+svg{width:100%;height:auto;display:block}ul{margin:0;padding-inline-start:18px}li{margin:6px 0}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+</style></head><body>
+<header><div class="top"><b>Börek Pro</b><div style="display:flex;gap:6px"><select id="lg" onchange="setL(this.value)"><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="en">English</option></select><select id="cu" onchange="setC(this.value)"></select></div></div><nav id="nv"></nav></header>
+<main id="app"></main>
+<script>
+const BASE=[[240730,56],[240801,85],[240804,65],[240806,65],[240808,67],[240811,55],[240813,46],[240815,56],[240818,55,1],[240820,48,1],[240822,49],[240825,55],[240827,53],[240829,83],[240901,70],[240903,50],[240905,71],[240908,70],[240910,42],[240912,68],[240915,70],[240917,55,1],[240919,75],[240922,60],[240924,43],[240926,75],[240929,70],[241001,62,1],[241003,93],[241006,67],[241008,45],[241010,68],[241013,57],[241015,45],[241017,80],[241020,83],[241022,46],[241024,54],[241027,55],[241029,45],[241031,80],[241103,72],[241105,40],[241107,63],[241110,73],[241112,60],[241114,83],[241117,55],[241119,45],[241121,66],[241124,75],[241126,40],[241128,49],[241201,60],[241203,42],[241205,75],[241208,50],[241210,36,1],[241212,78],[241215,66],[241217,56],[241219,57],[241222,75],[241224,41],[241226,63],[241229,55],[250102,102],[250105,73],[250107,35],[250109,90],[250112,55],[250114,40],[250116,94],[250119,52],[250121,30],[250123,65],[250126,80],[250128,35],[250130,64],[250202,70],[250204,30],[250206,50],[250209,60],[250211,30],[250213,65],[250216,50],[250218,30],[250220,65],[250223,40],[250225,30],[250227,50],[250302,40],[250304,35],[250306,30],[250309,50],[250311,30],[250313,42],[250316,50],[250318,40],[250320,35],[250323,53],[250325,55],[250326,25,1],[250327,32,1],[250328,131,1],[250401,100],[250403,65],[250406,65],[250408,75],[250410,65],[250413,65],[250415,45],[250417,85],[250420,60],[250422,60],[250424,50],[250427,60],[250429,65],[250501,70],[250504,60],[250506,55],[250508,75],[250511,50],[250512,54],[250513,60],[250515,82],[250518,63],[250520,65],[250522,55],[250525,57],[250527,75],[250529,75],[250601,100],[250603,11],[250604,147,1],[250608,75],[250610,45],[250612,117],[250615,100],[250617,45],[250619,137],[250622,43],[250624,90],[250626,70],[250629,85],[250701,70],[250703,90],[250706,60],[250708,100],[250710,90],[250713,90],[250715,60],[250717,95],[250720,100],[250722,60],[250724,72],[250727,95],[250729,70],[250731,100],[250803,87],[250805,60],[250807,125],[250810,90],[250812,57],[250814,85],[250817,85],[250819,50],[250821,90],[250824,85],[250826,55],[250828,100],[250831,80],[250902,70],[250904,107],[250907,90],[250909,85],[250911,115],[250914,65],[250916,75],[250918,143],[250921,95],[250923,65],[250925,105],[250928,80],[250930,60],[251002,92],[251005,90],[251007,65],[251009,100],[251012,105],[251014,68],[251016,116],[251019,75],[251021,55],[251023,113],[251026,72],[251028,80],[251030,85],[251102,70],[251104,75],[251106,65],[251109,100],[251111,55],[251113,112],[251116,91],[251118,94],[251120,82],[251123,75],[251125,85],[251127,100],[251130,60],[251202,105],[251204,90],[251207,65],[251209,90],[251211,75],[251214,100],[251216,45],[251218,91],[251221,80],[251223,70],[251225,110],[251228,75],[251230,110],[260101,60],[260104,75],[260106,53],[260108,60],[260111,70],[260113,85],[260115,90],[260118,65],[260120,65],[260122,90],[260125,60],[260127,47],[260129,95],[260201,70],[260203,45],[260205,55],[260208,90],[260210,45],[260212,80],[260215,70],[260217,40],[260219,32],[260222,43],[260224,35],[260226,50],[260301,45],[260303,47],[260305,75],[260308,45],[260310,40],[260312,70],[260315,40],[260317,144,1],[260322,100],[260324,52],[260326,57],[260329,85],[260331,45],[260402,75],[260405,55],[260407,60],[260409,70],[260412,50],[260414,65],[260416,95],[260419,55],[260421,60],[260423,65],[260426,65],[260428,75],[260430,95],[260503,75],[260505,70],[260507,60],[260510,83],[260512,73],[260514,80],[260517,70],[260519,72],[260521,150],[260524,140,1],[260528,80],[260531,90],[260602,70],[260604,90],[260607,75],[260609,65],[260611,80],[260614,75],[260616,70],[260618,70],[260621,75],[260623,85],[260625,185],[260628,90],[260630,72],[260702,100],[260705,70],[260707,65],[260709,135],[260712,80],[260714,92],[260716,100],[260719,90],[260721,70],[260723,144],[260726,105],[260728,80],[260730,155],[260802,65],[260804,100],[260806,145],[260809,85],[260811,60],[260813,120],[260816,90],[260818,65],[260820,95],[260823,85],[260825,40],[260827,125],[260830,80],[260901,80],[260903,105],[260906,80],[260908,55],[260910,70],[260913,70],[260915,70],[260917,75],[260920,70],[260922,70],[260924,105],[260927,85],[260929,55],[261001,115],[261004,60],[261006,75],[261008,95],[261011,75],[261013,85],[261015,95],[261018,70],[261020,80],[261022,115],[261025,80]];
+const LG=['ar','tr','en'],$=id=>document.getElementById(id);
+const T={
+calc:['الحاسبة','Hesaplayıcı','Calculator'],mat:['المواد','Malzeme','Materials'],data:['البيانات','Veriler','Data'],mkt:['السوق','Pazar','Market'],set:['الإعدادات','Ayarlar','Settings'],
+n:['صواني اليوم','Günlük tepsi','Trays per day'],mo:['صواني الشهر','Aylık tepsi','Trays per month'],price:['سعر البيع','Satış fiyatı','Sale price'],
+cpt:['تكلفة الصينية','Tepsi maliyeti','Cost per tray'],tot:['الإجمالي','Toplam','Total'],rev:['المبيعات','Satışlar','Sales'],pf:['الربح','Kâr','Profit'],mg:['الهامش','Marj','Margin'],p25:['سعر بهامش 25%','%25 marjlı fiyat','Price at 25% margin'],pft:['ربح الصينية','Tepsi kârı','Profit per tray'],
+ing:['المواد الخام','Hammaddeler','Ingredients'],oh:['المصاريف','Giderler','Expenses'],lab:['العمالة','İşçilik','Labor'],tax:['الضريبة %','Vergi %','Tax %'],taxl:['احتساب الضريبة','Vergiyi hesapla','Include tax'],
+pp:['سعر العبوة','Paket fiyatı','Pack price'],ps:['حجم العبوة','Paket boyutu','Pack size'],u:['الوحدة','Birim','Unit'],q:['للصينية','Tepsi başı','Per tray'],v:['المبلغ','Tutar','Amount'],bs:['الحساب','Hesap','Basis'],
+mT:['لكل صينية','tepsi başı','per tray'],mD:['لكل يوم','günlük','per day'],mM:['لكل شهر','aylık','per month'],add:['+ إضافة','+ Ekle','+ Add'],
+flour:['طحين','Un','Flour'],starch:['نشاء','Nişasta','Starch'],fat:['زيت صلب','Katı yağ','Solid fat'],oil:['زيت نباتي','Sıvı yağ','Vegetable oil'],cheese:['جبنة','Peynir','Cheese'],egg:['بيض','Yumurta','Eggs'],
+gas:['غاز','Doğalgaz','Gas'],elec:['كهرباء','Elektrik','Electricity'],water:['مياه','Su','Water'],fuel:['توزيع (بنزين)','Dağıtım (yakıt)','Distribution (fuel)'],addv:['ملح وفانيلا وحافظة','Tuz, vanilya, koruyucu','Salt, vanilla, preservative'],pack:['تغليف','Ambalaj','Packaging'],rent:['إيجار المحل','Kira','Rent'],
+wa:['أجرة المعلم والسائق','Usta ve şoför yevmiyesi','Master and driver wage'],wb:['أجرة العمال','İşçi yevmiyesi','Helper wage'],eb:['أجرة عامل العيد','Bayram işçi yevmiyesi','Eid helper wage'],
+upto:['حتى (صينية)','En çok (tepsi)','Up to (trays)'],na:['عدد المعلمين','Usta sayısı','Masters'],nb:['عدد العمال','İşçi sayısı','Helpers'],
+ib:['حجمك: {0} صينية في اليوم و{1} في الشهر (آخر 12 شهراً)','Hacminiz: günde {0}, ayda {1} tepsi (son 12 ay)','Your volume: {0} trays/day, {1}/month (last 12 months)'],
+i1:['{0} أكبر بند: {1}% من التكلفة','{0} en büyük kalem: maliyetin %{1}','{0} is the biggest item: {1}% of cost'],
+i2:["خلط {0}% لور بسعر {1} للكيلو بدل الجبنة يوفر {2} للصينية و{3} في الشهر","Peynirin %{0}'ini kilosu {1} lor ile değiştirmek tepsi başı {2}, ayda {3} kazandırır","Replacing {0}% of the cheese with curd at {1}/kg saves {2} per tray and {3} per month"],
+i3:['الهامش الحالي {0}%. للوصول إلى 20% يلزم سعر {1}، وإلى 30% سعر {2}','Mevcut marj %{0}. %20 için {1}, %30 için {2} fiyat gerekir','Current margin {0}%. 20% needs a price of {1}, 30% needs {2}'],
+i4:['تكلفة الصينية عند نهاية كل شريحة عمالة: {0}. العمالة للصينية أقل ما يكون عند آخر الشريحة.','İşçilik kademesi sonlarında tepsi maliyeti: {0}. Tepsi başı işçilik kademe sonunda en düşüktür.','Cost per tray at each labor tier top: {0}. Labor per tray is lowest at the top of a tier.'],
+i5:['زيادة الحجم 10% تخفض تكلفة الصينية {0} (إيجار وعمالة)','Hacim %10 artarsa tepsi maliyeti {0} düşer (kira ve işçilik)','A 10% higher volume cuts cost per tray by {0} (rent and labor)'],
+i6:['رفع السعر {0} يضيف {1} ربحاً شهرياً بحجمك الحالي','Fiyatı {0} artırmak mevcut hacimle ayda {1} kâr ekler','Raising the price by {0} adds {1} profit per month at your volume'],
+lorp:['نسبة اللور %','Lor oranı %','Curd share %'],lorc:['سعر كغ اللور (ليرة)','Lor kg fiyatı (TL)','Curd price per kg (TRY)'],
+tr:['الصواني','Tepsi','Trays'],cst:['التكلفة','Maliyet','Cost'],l12:['آخر 12 شهراً','Son 12 ay','Last 12 months'],sea:['الأداء السنوي','Yıllık performans','Yearly performance'],sm:['بداية الموسم (شهر)','Sezon başı (ay)','Season start (month)'],
+mon:['الشهر','Ay','Month'],dt:['التاريخ','Tarih','Date'],imp:['استيراد','İçe aktar','Import'],exp:['تصدير','Dışa aktar','Export'],days:['أيام الإنتاج','Üretim günü','Production days'],avg:['المتوسط اليومي','Günlük ortalama','Daily average'],
+hint:['تاريخ,عدد,سعر (سطر لكل يوم)','tarih,adet,fiyat (her gün bir satır)','date,count,price (one line per day)'],
+rg:['المنطقة','Bölge','Region'],ty:['النوع','Tür','Type'],st:['الحالة','Durum','Status'],nmc:['الاسم','Ad','Name'],cl:['زبون','Müşteri','Customer'],tg:['هدف','Hedef','Target'],all:['الكل','Tümü','All'],
+pas:['حلويات','Pastane','Pastry shop'],bak:['فرن','Fırın','Bakery'],mar:['ماركت','Market','Market'],caf:['مقهى ومطعم','Kafe ve lokanta','Cafe and restaurant'],hos:['مستشفى ومصنع','Hastane ve fabrika','Hospital and factory'],oth:['أخرى','Diğer','Other'],
+pl:['خطة الاستهداف','Hedefleme planı','Targeting plan'],tn:['هدف صواني اليوم','Hedef tepsi/gün','Target trays per day'],pr:['سعر البيع المستهدف','Hedef satış fiyatı','Target sale price'],per:['صواني لكل زبون','Müşteri başı tepsi','Trays per customer'],dm:['أيام العمل في الشهر','Aylık iş günü','Work days per month'],
+nc:['زبائن مطلوبون','Gereken müşteri','Customers needed'],ht:['أهداف في القائمة','Listedeki hedef','Targets in list'],pd:['ربح اليوم','Günlük kâr','Daily profit'],pm:['ربح الشهر','Aylık kâr','Monthly profit'],be:['صواني التعادل في اليوم','Başabaş tepsi/gün','Break-even trays per day'],
+s1:['ثبّت الوصفة وتكلفة الصينية (صفحة المواد)','Tarifi ve tepsi maliyetini sabitle (Malzeme)','Lock the recipe and cost per tray (Materials)'],
+s2:['حدّد سعرك مقابل سعر السوق وهامشك المستهدف','Fiyatını piyasaya ve hedef marja göre belirle','Set your price against the market and your target margin'],
+s3:['اختر 10 أهداف في منطقة واحدة قريبة من المعمل','Üretim yerine yakın tek bölgede 10 hedef seç','Pick 10 targets in one region near the plant'],
+s4:['جرّب بعينات وطلبات صغيرة وسجّل ملاحظات كل زبون','Numune ve küçük siparişle dene, her müşteri için not tut','Trial with samples and small orders; note each customer feedback'],
+s5:['وسّع منطقة بمنطقة وراجع التكلفة والربح أسبوعياً من صفحة البيانات','Bölge bölge genişlet; maliyet ve kârı haftalık Veriler sayfasından izle','Expand region by region; review cost and profit weekly in Data'],
+rt:['أسعار الصرف (ليرة لكل 1)','Kurlar (1 birim = TL)','Exchange rates (TRY per 1)'],bk:['نسخة احتياطية','Yedek','Backup'],rs:['استعادة','Geri yükle','Restore'],rz:['إعادة ضبط كل شيء','Tümünü sıfırla','Reset everything'],sure:['متأكد؟','Emin misin?','Are you sure?'],
+est:['القيم الافتراضية من أرقامك، والباقي تقديري: البيض والغاز والكهرباء والمياه ووزن تنكة الزيت الصلب والضريبة. أسعار الصرف تقريبية فحدّثها.','Varsayılanlar sizin rakamlarınız; gerisi tahmindir: yumurta, gaz, elektrik, su, katı yağ teneke ağırlığı ve vergi. Kurlar yaklaşıktır, güncelleyin.','Defaults are your figures; the rest are estimates: eggs, gas, electricity, water, solid fat tin weight and tax. Exchange rates are approximate, update them.']
+};
+const RT={TRY:1,USD:49.6,EUR:57.5,SAR:13.2,AED:13.5,KWD:161.7,GBP:66};
+const PL=['#0f6b5c','#b57600','#3b6fb6','#a64d79','#6a8f2b','#c0583a','#7a5fb0','#2a9d9d','#8d8d8d','#d6a100','#5a7d9a','#b3372b','#33474a','#7c9a3a','#9a5b2f','#4b6b8a'];
+const EID=['2025-03-26','2025-03-27','2025-03-28','2025-03-29','2025-06-02','2025-06-03','2025-06-04','2025-06-05','2026-03-16','2026-03-17','2026-03-18','2026-03-19','2026-05-23','2026-05-24','2026-05-25','2026-05-26'];
+const CS=()=>`Terme|Terme Hastane|hos
+Ünye|Cadde Kafe|caf
+Ünye|Üntat|oth
+Ünye|Kardeşler Simit|bak
+Ünye|Kastamonu Kır Pide|caf
+Ünye|İstanbul Kır Pide|caf
+Ünye|Öztürk Unlu Mamüller|bak
+Ünye|Meşhur Kır Pide|caf
+Ünye|Sarıyer Börek Güven Usta|oth
+Ünye|Burak İmalat|oth
+Ünye|Liva Pastanesi|pas
+Fatsa|Sanayi|oth
+Fatsa|Fatsa Devlet Hastanesi|hos
+Fatsa|Sarıyer|oth
+Fatsa|Çaykolik|caf
+Fatsa|Kader Pastanesi|pas
+Fatsa|Adıyaman Çiğköfte|caf
+Fatsa|Çay Ocağı|caf
+Bolaman|Bereket Pastanesi|pas
+Perşembe|Liman Pastanesi|pas
+Perşembe|My Way|caf
+Perşembe|Yaman|oth
+Korgan|Nurhan|oth
+Bulancak|Karam Pastanesi|pas
+Bulancak|Ustam Simit|bak
+Bulancak|Bulancak Hastane Kafe|hos
+Bulancak|Haşim Market 1|mar
+Bulancak|Haşim Market 2|mar
+Bulancak|Ustam|bak
+Giresun|Gamcılar Kadayıf|pas
+Giresun|Oskar Pastanesi (Görele)|pas
+Giresun|Elit Yemek|hos
+Giresun|Devlet Hastanesi|hos
+Giresun|Doğumevi|hos
+Giresun|Börek Evi|oth
+Giresun|Carrefour|mar
+Giresun|Tatlıcı Mesut|pas
+Giresun|Klas|oth
+Giresun|Topaloğlu|oth
+Giresun|Akınlar Pastanesi|pas
+Giresun|Akgüre|oth
+Giresun|Yeniyol Mehmet|oth
+Giresun|Vakfıkebir|oth
+Giresun|Köşem|oth
+Giresun|Rüzgar Pastanesi|pas
+Giresun|Pınar Yemek Fabrikası|hos
+Giresun|Özerler|oth
+Giresun|Peyke|oth
+Giresun|Başoğlu Pastanesi|pas
+Giresun|Yenikale Pastanesi|pas
+Giresun|Akçaabat Tatlıcı|pas
+Giresun|Yenikale Aksu|oth
+Giresun|Mimoza|oth
+Giresun|Vailo|oth
+Giresun|Karakuz Fırını|bak`.split('\n').map(x=>{const a=x.split('|');return[a[1],a[0],a[2],'tg']});
+const mkM=()=>({price:550,tax:5,taxOn:1,
+ing:[['flour',1500,50,'kg',1],['starch',800,25,'kg',.1429],['fat',2600,15,'kg',.0286],['oil',500,1,'bidon',.0643],['cheese',1600,17,'kg',.81],['egg',170,1,'koli',.257]].map(a=>({k:a[0],pp:a[1],ps:a[2],u:a[3],q:a[4],on:1})),
+oh:[['gas',18,'tray'],['elec',10.6,'tray'],['water',4.3,'tray'],['fuel',35.7,'tray'],['addv',4.3,'tray'],['pack',0,'tray'],['rent',30000,'month']].map(a=>({k:a[0],v:a[1],m:a[2],on:1})),
+lab:{on:1,onA:1,onB:1,wa:3500,wb:1750,eb:1800,t:[[45,2,1],[75,2,2],[100,2,3],[1e9,2,4]]}});
+const def=()=>({lg:'ar',cu:'TRY',rt:{...RT},c:{...mkM(),n:100,mo:900},m:mkM(),e:[],cs:CS(),pl:{tn:100,pr:550,per:3,dm:26,done:[0,0,0,0,0]},lor:{p:25,pr:70}});
+let ST=def(),LI=0,tab=0,SM=0,MF={r:'',s:''};
+try{const s=JSON.parse(localStorage.getItem('bk2')||'null');if(s)ST={...ST,...s};ST.rt={...RT,...ST.rt}}catch(e){}
+LI=Math.max(0,LG.indexOf(ST.lg));
+const sv=()=>{try{localStorage.setItem('bk2',JSON.stringify(ST))}catch(e){}};
+const t=k=>(T[k]||[k,k,k])[LI],f=x=>Math.round(x).toLocaleString('en-US');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const money=x=>{const v=x/(ST.rt[ST.cu]||1);try{return new Intl.NumberFormat('en-US',{style:'currency',currency:ST.cu,currencyDisplay:'narrowSymbol',minimumFractionDigits:0,maximumFractionDigits:Math.abs(v)<100?2:0}).format(v)}catch(e){return f(v)+' '+ST.cu}};
+const nm=r=>r.n||(r.k?t(r.k):'—');
+function cost(M,n,mo,ev){const o=[];let s=0;
+M.ing.forEach(r=>{if(r.on){const c=n*r.q*r.pp/(r.ps||1);o.push([nm(r),c]);s+=c}});
+M.oh.forEach(r=>{if(r.on){const c=r.m=='tray'?r.v*n:r.m=='day'?(n>0?r.v:0):r.v*n/(mo||n||1);o.push([nm(r),c]);s+=c}});
+const L=M.lab;if(L.on&&n>0){let a,b,wb=L.wb;if(ev){a=3;b=6;wb=L.eb}else{const x=L.t.find(z=>n<=z[0])||L.t[L.t.length-1];a=x[1];b=x[2]}const w=(L.onA?a*L.wa:0)+(L.onB?b*wb:0);o.push([t('lab'),w]);s+=w}
+const tx=M.taxOn?s*M.tax/100:0;if(tx)o.push([t('tax').replace(' %',''),tx]);return{o,tot:s+tx}}
+function ALL(){const m={};BASE.forEach(r=>{const s=String(r[0]),d='20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4);m[d]={d,n:r[1],es:r[2]}});EID.forEach(d=>m[d]={d,n:225,ev:1});ST.e.forEach(e=>m[e.d]={...m[e.d],...e});return Object.values(m).sort((a,b)=>a.d>b.d?1:-1)}
+function A(l){const mt={};ALL().forEach(e=>{const k=e.d.slice(0,7);mt[k]=(mt[k]||0)+e.n});const M=ST.m,r={n:0,r:0,c:0,d:0};l.forEach(e=>{r.n+=e.n;r.r+=e.n*(e.p||M.price);r.c+=cost(M,e.n,mt[e.d.slice(0,7)],e.ev).tot;r.d++});return r}
+const last12=l=>{if(!l.length)return[];const e=l[l.length-1].d,k=+e.slice(0,4)*12+ +e.slice(5,7);return l.filter(x=>+x.d.slice(0,4)*12+ +x.d.slice(5,7)>k-12)};
+function sp(p,v){const a=p.split('.');let o=ST;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v;sv();render()}
+function gp(p){return p.split('.').reduce((o,k)=>o[k],ST)}
+function rm(p,i){gp(p).splice(i,1);sv();render()}
+function ad(p){gp(p).push(p.endsWith('ing')?{n:'',pp:0,ps:1,u:'kg',q:0,on:1}:p.endsWith('oh')?{n:'',v:0,m:'tray',on:1}:['','', 'oth','tg']);sv();render()}
+const ni=(p,v,l)=>`<div><label>${t(l)}</label><input type="number" step="any" value="${v}" onchange="sp('${p}',+this.value)"></div>`;
+const ck=(p,v,l)=>`<label class="rh" style="font-size:14px;color:var(--tx)"><input type="checkbox" ${v?'checked':''} onchange="sp('${p}',this.checked)">${t(l)}</label>`;
+function ed(k){const M=ST[k];
+const ing=M.ing.map((r,i)=>{const p=`${k}.ing.${i}`;return`<div class="rw"><div class="rh"><input type="checkbox" ${r.on?'checked':''} onchange="sp('${p}.on',this.checked)"><input value="${esc(r.n||(r.k?t(r.k):''))}" onchange="sp('${p}.n',this.value)"><button class="x" onclick="rm('${k}.ing',${i})">×</button></div><div class="g4">${ni(p+'.pp',r.pp,'pp')}${ni(p+'.ps',r.ps,'ps')}<div><label>${t('u')}</label><input value="${esc(r.u)}" onchange="sp('${p}.u',this.value)"></div>${ni(p+'.q',r.q,'q')}</div><div class="mu">${money(r.pp/(r.ps||1)*r.q)} / ${t('mT')}</div></div>`}).join('');
+const oh=M.oh.map((r,i)=>{const p=`${k}.oh.${i}`;return`<div class="rw"><div class="rh"><input type="checkbox" ${r.on?'checked':''} onchange="sp('${p}.on',this.checked)"><input value="${esc(r.n||(r.k?t(r.k):''))}" onchange="sp('${p}.n',this.value)"><button class="x" onclick="rm('${k}.oh',${i})">×</button></div><div class="g3">${ni(p+'.v',r.v,'v')}<div><label>${t('bs')}</label><select onchange="sp('${p}.m',this.value)">${[['tray','mT'],['day','mD'],['month','mM']].map(o=>`<option value="${o[0]}" ${r.m==o[0]?'selected':''}>${t(o[1])}</option>`).join('')}</select></div></div></div>`}).join('');
+const L=M.lab,lb=L.t.map((x,i)=>`<div class="g3"><div><label>${t('upto')}</label>${x[0]>=1e9?'<input value="∞" disabled>':`<input type="number" value="${x[0]}" onchange="sp('${k}.lab.t.${i}.0',+this.value)">`}</div>${ni(`${k}.lab.t.${i}.1`,x[1],'na')}${ni(`${k}.lab.t.${i}.2`,x[2],'nb')}</div>`).join('');
+return`<h2>${t('ing')}</h2><div class="cd">${ing}<button class="btn s" onclick="ad('${k}.ing')">${t('add')}</button></div>
+<h2>${t('oh')}</h2><div class="cd">${oh}<button class="btn s" onclick="ad('${k}.oh')">${t('add')}</button></div>
+<h2>${t('lab')}</h2><div class="cd">${ck(k+'.lab.on',L.on,'lab')}<div class="g3">${ck(k+'.lab.onA',L.onA,'wa')}${ck(k+'.lab.onB',L.onB,'wb')}</div><div class="g3">${ni(k+'.lab.wa',L.wa,'wa')}${ni(k+'.lab.wb',L.wb,'wb')}${ni(k+'.lab.eb',L.eb,'eb')}</div>${lb}</div>
+<div class="cd"><div class="g3">${ck(k+'.taxOn',M.taxOn,'taxl')}${ni(k+'.tax',M.tax,'tax')}${ni(k+'.price',M.price,'price')}</div></div>`}
+function pie(a){const s=a.reduce((x,y)=>x+Math.max(0,y[1]),0);if(!s)return'';let c=0,h='',g='';a.forEach((x,i)=>{if(x[1]<=0)return;const col=x[2]||PL[i%PL.length],p=x[1]/s,a1=c*6.2832,a2=(c+p)*6.2832;c+=p;h+=p>.9999?`<circle cx="70" cy="70" r="60" fill="${col}"/>`:`<path d="M70 70L${(70+60*Math.sin(a1)).toFixed(2)} ${(70-60*Math.cos(a1)).toFixed(2)}A60 60 0 ${p>.5?1:0} 1 ${(70+60*Math.sin(a2)).toFixed(2)} ${(70-60*Math.cos(a2)).toFixed(2)}Z" fill="${col}" stroke="var(--cd)"/>`;g+=`<tr><td><i class="sw" style="background:${col}"></i>${esc(x[0])}</td><td class="n">${money(x[1])}</td><td class="n">${(p*100).toFixed(1)}%</td></tr>`});return`<svg viewBox="0 0 140 140" style="max-width:220px;margin:8px auto">${h}</svg><table>${g}</table>`}
+const kv=a=>`<div class="kp">${a.map(x=>`<div><span class="mu">${x[0]}</span><b class="${x[2]||''}">${x[1]}</b></div>`).join('')}</div>`;
+const kp=r=>kv([[t('tr'),f(r.n)],[t('rev'),money(r.r)],[t('cst'),money(r.c)],[t('pf'),money(r.r-r.c),r.r>=r.c?'ps':'ng']]);
+function resH(M,n,mo){const c=cost(M,n,mo),pt=n?c.tot/n:0,rv=n*M.price,pf=rv-c.tot,s=pf>=0?'ps':'ng';
+return`<div class="cd"><span class="mu">${t('cpt')}</span><div class="big">${money(pt)}</div>${kv([[t('tot'),money(c.tot)],[t('rev'),money(rv)],[t('pf'),money(pf),s],[t('mg'),(rv?pf/rv*100:0).toFixed(1)+'%',s],[t('pft'),money(n?pf/n:0),s],[t('p25'),money(pt/.75)]])}</div><div class="cd">${pie([...c.o,[t('pf'),pf,'#1d7a45']])}</div>`}
+function rs(){$('res').innerHTML=resH(ST.c,ST.c.n,ST.c.mo)}
+function calc(){const M=ST.c;$('app').innerHTML=`<div class="cd"><div class="g3"><div><label>${t('n')}</label><input type="number" value="${M.n}" oninput="ST.c.n=+this.value;sv();rs()"></div><div><label>${t('mo')}</label><input type="number" value="${M.mo}" oninput="ST.c.mo=+this.value;sv();rs()"></div><div><label>${t('price')}</label><input type="number" step="any" value="${M.price}" oninput="ST.c.price=+this.value;sv();rs()"></div></div></div><div id="res"></div>${ed('c')}`;rs()}
+function ins(){const M=ST.m,l=ALL(),r=last12(l),nd=r.length||1,tn=r.reduce((s,e)=>s+e.n,0),n=Math.round(tn/nd)||70,mo=Math.round(tn/12)||900,c=cost(M,n,mo),pt=c.tot/n,o=[],S=(k,...a)=>t(k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+o.push(S('ib',f(n),f(mo)));
+const tp=[...c.o].sort((a,b)=>b[1]-a[1])[0];if(tp)o.push(S('i1',tp[0],(tp[1]/c.tot*100).toFixed(0)));
+const ch=M.ing.find(x=>x.k=='cheese'&&x.on);if(ch){const sg=ch.q*ST.lor.p/100*(ch.pp/(ch.ps||1)-ST.lor.pr)*(M.taxOn?1+M.tax/100:1);if(sg>0)o.push(S('i2',ST.lor.p,money(ST.lor.pr),money(sg),money(sg*mo)))}
+o.push(S('i3',((M.price-pt)/M.price*100).toFixed(1),money(pt/.8),money(pt/.7)));
+o.push(S('i4',[45,75,100,150].map(x=>x+': '+money(cost(M,x,mo).tot/x)).join(' · ')));
+o.push(S('i5',money(pt-cost(M,n*1.1,mo*1.1).tot/(n*1.1))));
+o.push(S('i6',money(25),money(25*mo)));
+return`<ul>${o.map(x=>`<li>${x}</li>`).join('')}</ul><div class="g3">${ni('lor.p',ST.lor.p,'lorp')}${ni('lor.pr',ST.lor.pr,'lorc')}</div>`}
+function mat(){$('app').innerHTML=`<div class="cd">${ins()}</div>${ed('m')}`}
+function season(l){const tm=Array(13).fill(0),cn=Array(13).fill(0);l.forEach(e=>{const m=+e.d.slice(5,7);tm[m]+=e.n;cn[m]++});
+if(!SM){let b=1e9;for(let m=1;m<=12;m++)if(cn[m]>10&&tm[m]/cn[m]<b){b=tm[m]/cn[m];SM=m}if(!SM)SM=1}
+const Q={};l.forEach(e=>{const y=+e.d.slice(0,4),m=+e.d.slice(5,7),s=m>=SM?y:y-1,i=(m-SM+12)%12;(Q[s]=Q[s]||Array(12).fill(null))[i]=(Q[s][i]||0)+e.n});
+const ss=Object.keys(Q).sort(),mx=Math.max(1,...ss.flatMap(s=>Q[s].filter(v=>v))),X=i=>30+i*24.5,Y=v=>140-v/mx*125;
+const ln=ss.map((s,k)=>`<polyline fill="none" stroke="${PL[k]}" stroke-width="2.2" points="${Q[s].map((v,i)=>v==null?null:X(i).toFixed(1)+','+Y(v).toFixed(1)).filter(x=>x).join(' ')}"/>`).join('');
+const lb=Array.from({length:12},(_,i)=>`<text x="${X(i)}" y="156" font-size="9" text-anchor="middle" fill="var(--mu)">${(SM+i-1)%12+1}</text>`).join('');
+const gr=[0,.5,1].map(q=>`<line x1="26" x2="322" y1="${Y(mx*q)}" y2="${Y(mx*q)}" stroke="var(--bd)"/><text x="22" y="${Y(mx*q)+3}" font-size="9" text-anchor="end" fill="var(--mu)">${f(mx*q)}</text>`).join('');
+return`<label>${t('sm')}</label><select onchange="SM=+this.value;render()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1==SM?'selected':''}>${i+1}</option>`).join('')}</select><svg viewBox="0 0 330 165">${gr}${ln}${lb}</svg><div>${ss.map((s,k)=>`<span class="mu"><i class="sw" style="background:${PL[k]}"></i>${s}/${(+s+1)%100}&nbsp;&nbsp;</span>`).join('')}</div>`}
+function data(){const l=ALL(),d=new Date().toISOString().slice(0,10),ks=[...new Set(l.map(e=>e.d.slice(0,7)))].sort().reverse().slice(0,12);
+$('app').innerHTML=`<h2>${t('l12')}</h2><div class="cd">${kp(A(last12(l)))}<div class="mu">${t('days')}: ${l.length} · ${f(A(l).n)} ${t('tr')}</div></div>
+<h2>${t('sea')}</h2><div class="cd">${season(l)}</div>
+<h2>${t('mon')}</h2><div class="cd"><table><tr><th>${t('mon')}</th><th class="n">${t('tr')}</th><th class="n">${t('rev')}</th><th class="n">${t('cst')}</th><th class="n">${t('pf')}</th></tr>${ks.map(k=>{const x=A(l.filter(e=>e.d.slice(0,7)==k));return`<tr><td>${k}</td><td class="n">${f(x.n)}</td><td class="n">${money(x.r)}</td><td class="n">${money(x.c)}</td><td class="n ${x.r>=x.c?'ps':'ng'}">${money(x.r-x.c)}</td></tr>`}).join('')}</table></div>
+<div class="cd"><div class="g3"><div><label>${t('dt')}</label><input id="d" type="date" value="${d}"></div><div><label>${t('tr')}</label><input id="dn" type="number"></div><div><label>${t('price')}</label><input id="dp" type="number" placeholder="${ST.m.price}"></div></div><button class="btn" onclick="add()">${t('add')}</button>
+<label>${t('hint')}</label><textarea id="ta"></textarea><button class="btn" onclick="imp()">${t('imp')}</button> <button class="btn s" onclick="exp()">${t('exp')}</button>
+<table>${[...ST.e].reverse().slice(0,15).map(e=>`<tr><td>${e.d}</td><td class="n">${e.n}</td><td class="n">${e.p||''}</td><td><button class="x" onclick="del('${e.d}')">×</button></td></tr>`).join('')}</table></div>`}
+function put(d,n,p){if(!d||!(n>0))return;ST.e=ST.e.filter(e=>e.d!=d);ST.e.push({d,n,p:p||0,ev:0,es:0})}
+function add(){put($('d').value,+$('dn').value,+$('dp').value);sv();render()}
+function del(d){ST.e=ST.e.filter(e=>e.d!=d);sv();render()}
+function nd(s){s=s.trim();const m=s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:''}
+function imp(){$('ta').value.split('\n').forEach(l=>{const q=l.split(/[,;\t]/),d=nd(q[0]||'');if(d)put(d,parseFloat(q[1]),parseFloat(q[2])||0)});sv();render()}
+function exp(){$('ta').value=ALL().map(e=>`${e.d},${e.n}${e.p?','+e.p:''}`).join('\n')}
+function mkt(){const P=ST.pl,M=ST.m,mo=P.tn*P.dm,c=cost(M,P.tn,mo),pd=P.tn*P.pr-c.tot;let be='—';for(let n=1;n<=400;n++)if(cost(M,n,n*P.dm).tot<=n*P.pr){be=n;break}
+const rg=[...new Set(ST.cs.map(x=>x[1]))].filter(x=>x),row=ST.cs.map((x,i)=>({x,i})).filter(o=>(!MF.r||o.x[1]==MF.r)&&(!MF.s||o.x[3]==MF.s));
+const sel=(p,v,a)=>`<select onchange="sp('${p}',this.value)">${a.map(o=>`<option value="${o}" ${v==o?'selected':''}>${t(o)}</option>`).join('')}</select>`;
+$('app').innerHTML=`<h2>${t('pl')}</h2><div class="cd"><div class="g4">${ni('pl.tn',P.tn,'tn')}${ni('pl.pr',P.pr,'pr')}${ni('pl.per',P.per,'per')}${ni('pl.dm',P.dm,'dm')}</div>${kv([[t('cpt'),money(c.tot/(P.tn||1))],[t('pd'),money(pd),pd>=0?'ps':'ng'],[t('pm'),money(pd*P.dm),pd>=0?'ps':'ng'],[t('be'),be],[t('nc'),Math.ceil(P.tn/(P.per||1))],[t('ht'),ST.cs.filter(x=>x[3]=='tg').length]])}
+<div style="margin-top:8px">${['s1','s2','s3','s4','s5'].map((k,i)=>`<label class="chk" style="font-size:14px;color:var(--tx)"><input type="checkbox" ${P.done[i]?'checked':''} onchange="sp('pl.done.${i}',this.checked)">${t(k)}</label>`).join('')}</div></div>
+<h2>${t('mkt')} (${row.length})</h2><div class="cd"><div class="g3"><div><label>${t('rg')}</label><select onchange="MF.r=this.value;render()"><option value="">${t('all')}</option>${rg.map(r=>`<option ${MF.r==r?'selected':''}>${esc(r)}</option>`).join('')}</select></div><div><label>${t('st')}</label><select onchange="MF.s=this.value;render()"><option value="">${t('all')}</option><option value="cl" ${MF.s=='cl'?'selected':''}>${t('cl')}</option><option value="tg" ${MF.s=='tg'?'selected':''}>${t('tg')}</option></select></div></div>
+<datalist id="rl">${rg.map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
+${row.map(o=>{const p='cs.'+o.i;return`<div class="rw"><div class="rh"><input value="${esc(o.x[0])}" onchange="sp('${p}.0',this.value)"><button class="x" onclick="rm('cs',${o.i})">×</button></div><div class="g3"><input list="rl" value="${esc(o.x[1])}" onchange="sp('${p}.1',this.value)">${sel(p+'.2',o.x[2],['pas','bak','mar','caf','hos','oth'])}${sel(p+'.3',o.x[3],['cl','tg'])}</div></div>`}).join('')}<button class="btn s" onclick="ad('cs')">${t('add')}</button></div>`}
+function set(){$('app').innerHTML=`<h2>${t('rt')}</h2><div class="cd"><div class="g4">${Object.keys(RT).filter(k=>k!='TRY').map(k=>`<div><label>${k}</label><input type="number" step="any" value="${ST.rt[k]}" onchange="sp('rt.${k}',+this.value)"></div>`).join('')}</div></div>
+<h2>${t('bk')}</h2><div class="cd"><textarea id="bt"></textarea><button class="btn" onclick="$('bt').value=JSON.stringify(ST)">${t('exp')}</button> <button class="btn s" onclick="rst()">${t('rs')}</button> <button class="btn s" onclick="if(confirm(t('sure'))){ST=def();LI=0;sv();render()}">${t('rz')}</button></div><div class="mu">${t('est')}</div>`}
+function rst(){try{const s=JSON.parse($('bt').value);ST={...def(),...s};ST.rt={...RT,...ST.rt};LI=Math.max(0,LG.indexOf(ST.lg));sv();render()}catch(e){alert('JSON?')}}
+function setL(v){ST.lg=v;LI=LG.indexOf(v);sv();render()}
+function setC(v){ST.cu=v;sv();render()}
+function render(){document.documentElement.lang=LG[LI];document.documentElement.dir=LI?'ltr':'rtl';
+$('lg').value=ST.lg;$('cu').innerHTML=Object.keys(RT).map(k=>`<option ${k==ST.cu?'selected':''}>${k}</option>`).join('');
+$('nv').innerHTML=['calc','mat','data','mkt','set'].map((k,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};render()">${t(k)}</button>`).join('');
+[calc,mat,data,mkt,set][tab]()}
+render();
+</script></body></html>
